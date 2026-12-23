@@ -1,0 +1,75 @@
+---
+interface Props {
+  name: string;
+  url: string;
+  logo: string;
+  logoDark?: string;
+  review?: string;
+}
+
+const { name, url, logo, logoDark, review } = Astro.props;
+const hasReview = Boolean(review && review.trim());
+---
+
+<aside
+  class="card bg-base-200 border border-base-300 mb-8"
+  aria-label={`Sponsored by ${name}`}
+>
+  <div class="card-body p-5 gap-4">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer sponsored"
+        class="flex items-center gap-4"
+      >
+        <span
+          class="text-xs font-semibold uppercase tracking-wider text-base-content/60"
+        >
+          Sponsored by
+        </span>
+        {
+          logoDark ? (
+            <>
+              <img src={logoDark} alt={name} class="sponsor-logo-dark h-10 w-auto" />
+              <img src={logo} alt={name} class="sponsor-logo-light h-10 w-auto" />
+            </>
+          ) : (
+            <span class="bg-white rounded-lg px-3 py-1.5">
+              <img src={logo} alt={name} class="h-9 w-auto" />
+            </span>
+          )
+        }
+      </a>
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer sponsored"
+        class="link link-primary text-sm break-all"
+      >
+        {url}
+      </a>
+    </div>
+
+    {
+      hasReview && (
+        <blockquote class="border-l-4 border-primary pl-4 text-base-content/80">
+          <p>{review}</p>
+        </blockquote>
+      )
+    }
+  </div>
+</aside>
+
+<style>
+  /* Site defaults to dark: show the white logo there, the colour logo in light mode */
+  .sponsor-logo-light {
+    display: none;
+  }
+  :global([data-theme="light"]) .sponsor-logo-light {
+    display: block;
+  }
+  :global([data-theme="light"]) .sponsor-logo-dark {
+    display: none;
+  }
+</style>

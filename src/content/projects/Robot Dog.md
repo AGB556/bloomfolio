@@ -5,6 +5,12 @@ image: "/images/projects/Robot Dog/Main(12).png"
 startDate: "2026-05-01"
 order: 1
 skills: ["CAD (Onshape)", "Mechanical Design", "Electronics", "ROS", "3D-Printing", "Manufacturing"]
+sponsor:
+  name: "Justway"
+  url: "https://www.justway.com"
+  logo: "/images/sponsors/justway-logo.png"
+  # Write your quick review of Justway between the quotes. While it's empty, the review line stays hidden.
+  review: "Thanks to Justway for sponsoring this project. It was very simple to get my parts quoted in real time just by uploading a file! They have all sorts of materials and manufacturing processes, and shipping was quick and the parts arrived perfectly to spec! Their parts ended up being the cheapest between all the places I quoted, while still retaining top notch quality. 10/10, would order again."
 ---
 
 ## Project Overview

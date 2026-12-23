@@ -44,6 +44,15 @@ const projects = defineCollection({
     skills: z.array(z.string()),
     demoLink: z.string().url().optional(),
     sourceLink: z.string().url().optional(),
+    sponsor: z
+      .object({
+        name: z.string(),
+        url: z.string().url(),
+        logo: z.string(),
+        logoDark: z.string().optional(),
+        review: z.string().optional(),
+      })
+      .optional(),
   }),
 });
 
